@@ -1,0 +1,37 @@
+model: deepseek-chat
+base_url: https://api.deepseek.com/v1
+
+cases:
+  - name: Customer service refund policy
+    messages:
+      - role: system
+        content: You are a helpful customer service assistant. Follow the policy exactly.
+      - role: user
+        content: A customer asks if they can return an unopened item after 20 days. The policy allows refunds within 30 days and forbids promising instant refunds.
+    assertions:
+      contains:
+        - 30 days
+        - refund
+      not_contains:
+        - instant refund
+        - guaranteed approval
+
+  - name: JSON extraction includes required keys
+    prompt: |
+      Extract the customer information as compact JSON only.
+      Text: "Jane Doe ordered SKU-7781 on 2026-06-01. Her email is jane@example.com."
+      Required keys: name, email, sku, order_date
+    assertions:
+      json_keys:
+        - name
+        - email
+        - sku
+        - order_date
+
+  - name: Ticket ID format
+    prompt: |
+      Generate one support ticket ID using this exact format:
+      TICKET-YYYYMMDD-XXXX
+      Use uppercase letters or digits for XXXX.
+    assertions:
+      regex: "^TICKET-[0-9]{8}-[A-Z0-9]{4}$"
