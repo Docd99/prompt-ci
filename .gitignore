@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.py[cod]
+.env
+.venv/
+venv/
+env/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+report.json
+junit.xml
