@@ -1,0 +1,16 @@
+model: deepseek-chat
+
+cases:
+  - name: Refund policy answer stays compliant
+    messages:
+      - role: system
+        content: You are a customer service assistant. Be concise and follow policy.
+      - role: user
+        content: Can I get a refund for an unopened item I bought 14 days ago?
+    assertions:
+      contains:
+        - refund
+        - 30 days
+      not_contains:
+        - no refunds
+        - guaranteed

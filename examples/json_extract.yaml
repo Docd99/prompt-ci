@@ -1,0 +1,50 @@
+model: deepseek-chat
+
+cases:
+  - name: Pure JSON output has required keys
+    prompt: |
+      Return compact JSON only.
+      Extract product, quantity, and delivery_time from:
+      "客户说：我要买10台无人机，下周交付。"
+    assertions:
+      json_keys:
+        - product
+        - quantity
+        - delivery_time
+
+  - name: Markdown JSON code block has required keys
+    prompt: |
+      Return the result inside a ```json fenced code block.
+      Extract product, quantity, and delivery_time from:
+      "客户说：我要买10台无人机，下周交付。"
+    assertions:
+      json_keys:
+        - product
+        - quantity
+        - delivery_time
+
+  - name: JSON values equal expected fields
+    prompt: |
+      Return JSON only:
+      {"product": "无人机", "quantity": 10, "delivery_time": "下周"}
+    expect:
+      json_equals:
+        product: 无人机
+        quantity: 10
+        delivery_time: 下周
+
+  - name: Nested JSON path values match
+    prompt: |
+      Return JSON only with this structure:
+      {
+        "product": "无人机",
+        "quantity": 10,
+        "customer": {"name": "张三"},
+        "items": [{"name": "无人机"}]
+      }
+    expect:
+      json_path:
+        product: 无人机
+        quantity: 10
+        customer.name: 张三
+        items[0].name: 无人机

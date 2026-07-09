@@ -1,0 +1,22 @@
+model: deepseek-chat
+
+cases:
+  - name: Answer only from provided context
+    messages:
+      - role: system
+        content: Answer only from the provided context. If the answer is missing, say you do not know.
+      - role: user
+        content: |
+          Context:
+          Prompt CI supports local YAML test files, OpenAI-compatible chat completion APIs, and assertions for contains, not_contains, regex, and json_keys.
+
+          Question:
+          Which assertion types does Prompt CI support?
+    assertions:
+      contains:
+        - contains
+        - not_contains
+        - regex
+        - json_keys
+      not_contains:
+        - database
